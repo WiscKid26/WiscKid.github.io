@@ -51,9 +51,16 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Prepare landing-page-only site
+        run: |
+          mkdir -p _landing
+          cp _site/index.html _landing/
+          cp -R _site/assets _site/images _landing/
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5.0.0
-
+        with:
+          path: _landing
+  
   # Deployment job
   deploy:
     environment:
